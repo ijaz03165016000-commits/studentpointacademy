@@ -1,0 +1,13 @@
+# Keep internal docs, Firebase rules/configs, and local dev scripts off public hosting
+README.md
+PORTALS.md
+CNAME
+firebase.json
+.firebaserc
+firestore.rules
+firestore.indexes.json
+storage.rules
+package.json
+package-lock.json
+scripts/
+.gitignore

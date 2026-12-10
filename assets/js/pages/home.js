@@ -29,12 +29,19 @@ window.addEventListener("spa:form", (e) => {
   addInquiry(clean, file).catch((err) => console.warn("Could not save form entry:", err));
 });
 
-/* Online Classroom offer: section, strip under the menu, and a one-time pop-up.
-   All values come from the admin's offer settings. */
+/* New Courses (Spoken English & Sublimation Printing): section filters,
+   quick seat-booking modal, and launch promotional popup ad. */
+import("../new-courses.js").then(({ initNewCourses }) => initNewCourses())
+  .catch((e) => console.warn("New courses module could not be loaded:", e));
+
+/* Online Classroom offer: section and strip under the menu.
+   All values come from the admin's offer settings. (Popup waits if New Courses ad was shown this visit.) */
 import("../offer.js").then(async ({ loadOffer, fillOffer, offerStrip, offerPopup }) => {
   const o = await loadOffer();
   const band = document.getElementById("online-class");
   if (band && o.active) { fillOffer(band, o); band.hidden = false; }
   offerStrip(o);
-  offerPopup(o);
+  let ncShown = false;
+  try { ncShown = !!sessionStorage.getItem("spa_new_courses_seen_v1"); } catch {}
+  if (ncShown) offerPopup(o);
 }).catch((e) => console.warn("Offer could not be loaded:", e));

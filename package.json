@@ -1,0 +1,14 @@
+{
+  "name": "student-point-academy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Student Point Academy website, 5-role school portal, Online Classroom, CMS admin panel, and Firebase backend (www.studentpointacademy.online).",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "deploy:rules": "firebase deploy --only firestore:rules,storage:rules",
+    "deploy:firestore": "firebase deploy --only firestore",
+    "deploy:storage": "firebase deploy --only storage",
+    "emulators": "firebase emulators:start"
+  }
+}
