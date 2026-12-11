@@ -95,6 +95,11 @@ export function openNewCoursesPopup({ courseId = null, isAuto = false } = {}) {
       <div class="nc-pop__content">
         <div class="nc-pop__kicker"><i class="fas fa-star"></i> ${isAuto ? "New Admissions Open · Mirpur AJK" : "Quick Seat Booking"}</div>
         <h2 class="nc-pop__title" id="ncPopTitle">${isAuto ? "Spoken English / Sublimation Printing Courses" : "Book Your Seat in 30 Seconds"}</h2>
+        <div class="nc-pop__perks">
+          <span><i class="fas fa-check-circle"></i> Expert Female Tutor</span>
+          <span><i class="fas fa-check-circle"></i> Decent Environment (Females &amp; Males)</span>
+          <span><i class="fas fa-gift"></i> 1 Month FREE Consultation</span>
+        </div>
         <p class="nc-pop__note" id="ncPopNote">${c.short}</p>
 
         <div class="nc-pop__pills" role="radiogroup" aria-label="Choose a course">
