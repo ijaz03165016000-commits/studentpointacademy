@@ -11,25 +11,25 @@ const WA_NUM = "923440807888";
 const SEEN_KEY = "spa_new_courses_seen_v1";
 
 export const NEW_COURSES = {
-  advanced: {
-    id: "advanced",
-    name: "Advanced Spoken English",
-    tag: "Intermediate → Fluent",
-    audience: "For learners who can already hold a basic conversation",
-    short: "Group discussions, presentations, mock interviews & fluent academic/professional speaking.",
-    img: "assets/img/courses/advanced-spoken-english.webp",
-    color: "#D97706",
-    bg: "#FFFBEB"
-  },
   basic: {
     id: "basic",
-    name: "Basic Spoken English",
+    name: "Spoken English Basic",
     tag: "Beginner Friendly",
     audience: "For beginners and learners with limited speaking practice",
     short: "Everyday conversation, introductions, useful vocabulary, pronunciation & paired practice.",
     img: "assets/img/courses/basic-spoken-english.webp",
     color: "#0891B2",
     bg: "#ECFEFF"
+  },
+  advanced: {
+    id: "advanced",
+    name: "Spoken English Advance",
+    tag: "Intermediate → Fluent",
+    audience: "For learners who can already hold a basic conversation",
+    short: "Group discussions, presentations, mock interviews & fluent academic/professional speaking.",
+    img: "assets/img/courses/advanced-spoken-english.webp",
+    color: "#D97706",
+    bg: "#FFFBEB"
   },
   sublimation: {
     id: "sublimation",
@@ -76,7 +76,7 @@ function closeDialogSmooth(dlg) {
 export function openNewCoursesPopup({ courseId = null, isAuto = false } = {}) {
   if (document.querySelector("dialog[open]")) return;
 
-  let selectedId = courseId && NEW_COURSES[courseId] ? courseId : "advanced";
+  let selectedId = courseId && NEW_COURSES[courseId] ? courseId : "basic";
 
   const dlg = document.createElement("dialog");
   dlg.className = "nc-pop";
