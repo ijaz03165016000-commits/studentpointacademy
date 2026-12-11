@@ -43,8 +43,6 @@ export const NEW_COURSES = {
   }
 };
 
-const BANNER_IMG = "assets/img/courses/new-courses-banner.jpg";
-
 function quickWaUrl(courseName, { name = "", phone = "", mode = "", slot = "" } = {}) {
   const lines = [
     `Assalam o Alaikum, I want to book a seat for *${courseName}* at Student Point Academy, Mirpur AJK.`,
@@ -79,7 +77,6 @@ export function openNewCoursesPopup({ courseId = null, isAuto = false } = {}) {
   if (document.querySelector("dialog[open]")) return;
 
   let selectedId = courseId && NEW_COURSES[courseId] ? courseId : "advanced";
-  let showBanner = !courseId;
 
   const dlg = document.createElement("dialog");
   dlg.className = "nc-pop";
@@ -87,18 +84,17 @@ export function openNewCoursesPopup({ courseId = null, isAuto = false } = {}) {
   dlg.setAttribute("aria-labelledby", "ncPopTitle");
 
   const c = NEW_COURSES[selectedId];
-  const initialImg = showBanner ? BANNER_IMG : c.img;
 
   dlg.innerHTML = `
     <div class="nc-pop__shell">
       <button type="button" class="nc-pop__close" aria-label="Close popup">&times;</button>
       <div class="nc-pop__visual">
-        <span class="nc-pop__tag" id="ncPopTag">${showBanner ? "Admissions Open · Mirpur AJK" : c.tag}</span>
-        <img id="ncPopImg" src="${initialImg}" alt="${showBanner ? "Speak. Print. Create. — Three New Courses at Student Point Academy" : c.name}" />
+        <span class="nc-pop__tag" id="ncPopTag">${c.tag}</span>
+        <img id="ncPopImg" src="${c.img}" alt="${c.name}" />
       </div>
       <div class="nc-pop__content">
-        <div class="nc-pop__kicker"><i class="fas fa-star"></i> ${isAuto ? "New Admissions Open" : "Quick Seat Booking"}</div>
-        <h2 class="nc-pop__title" id="ncPopTitle">${isAuto ? "3 New Courses — Book Your Seat" : "Book Your Seat in 30 Seconds"}</h2>
+        <div class="nc-pop__kicker"><i class="fas fa-star"></i> ${isAuto ? "New Admissions Open · Mirpur AJK" : "Quick Seat Booking"}</div>
+        <h2 class="nc-pop__title" id="ncPopTitle">${isAuto ? "Spoken English / Sublimation Printing Courses" : "Book Your Seat in 30 Seconds"}</h2>
         <p class="nc-pop__note" id="ncPopNote">${c.short}</p>
 
         <div class="nc-pop__pills" role="radiogroup" aria-label="Choose a course">
