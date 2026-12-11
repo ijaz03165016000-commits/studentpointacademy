@@ -4,10 +4,10 @@
    • Smooth spring-animated popup ad (shown once per visit, re-openable anytime)
    • Interactive course selector switches artwork + description live
    • Quick Seat-Booking form saves to Firebase /admin/ via `spa:form`
-     AND opens WhatsApp (0344-0807888) with a ready-to-send seat booking message
+     AND opens Business WhatsApp (0316-9334525) with a ready-to-send seat booking message
    ========================================================== */
 
-const WA_NUM = "923440807888";
+const WA_NUM = "923169334525";
 const SEEN_KEY = "spa_new_courses_seen_v1";
 
 export const NEW_COURSES = {
@@ -234,7 +234,7 @@ export function openNewCoursesPopup({ courseId = null, isAuto = false } = {}) {
       return;
     }
     if (!/^(\+92|0092|0)3\d{9}$/.test(phone.replace(/[\s-]/g, ""))) {
-      errEl.textContent = "Please enter a valid WhatsApp number (e.g. 0344-0807888).";
+      errEl.textContent = "Please enter a valid WhatsApp number (e.g. 0316-9334525).";
       dlg.querySelector("#ncPhone").focus();
       return;
     }
